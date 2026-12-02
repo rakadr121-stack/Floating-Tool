@@ -21,9 +21,10 @@ jobs:
           gradle-version: 8.7
 
       - name: Build debug APK
+        working-directory: .github/workflows
         run: gradle assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: FloatingTools-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: .github/workflows/app/build/outputs/apk/debug/*.apk
