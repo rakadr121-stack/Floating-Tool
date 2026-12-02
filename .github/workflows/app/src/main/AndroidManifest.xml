@@ -16,7 +16,7 @@
 
     <application
         android:allowBackup="true"
-        android:label="Floating Tools"
+        android:label="RK Floating Tools"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:usesCleartextTraffic="true">
 
