@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Ekstrak proyek dari zip
+        run: unzip -q -o "$(ls *.zip | head -n 1)" -d project
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -21,10 +24,10 @@ jobs:
           gradle-version: 8.7
 
       - name: Build debug APK
-        working-directory: .github/workflows
+        working-directory: project/FloatingTools
         run: gradle assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
-          name: FloatingTools-debug-apk
-          path: .github/workflows/app/build/outputs/apk/debug/*.apk
+          name: RK-floating-app-apk
+          path: project/FloatingTools/app/build/outputs/apk/debug/*.apk
